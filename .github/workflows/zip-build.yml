@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q SENNA-tahap1.zip -d work
+      - run: sed -i 's|^import androidx.compose.runtime.\*$|import androidx.compose.runtime.*\nimport androidx.compose.runtime.saveable.rememberSaveable|' work/SENNA/app/src/main/java/id/senna/app/ui/SennaApp.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
